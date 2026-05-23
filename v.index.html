@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Masterpiece | MOHAMMAD & NADA</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@100;200;300;400;600&family=Cinzel:wght@300;400;500&family=Amiri:wght@400;700&family=Cairo:wght@200;300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --abyss: #010101; --gold-light: #fef0c5; --gold-mid: #d4af37; --gold-dark: #8a6a22; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { width: 100vw; height: 100vh; background-color: var(--abyss); font-family: 'Amiri', serif; color: #fff; overflow: hidden; position: fixed; top: 0; left: 0; }
+        
+        .embers { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background-image: radial-gradient(1.5px 1.5px at 20% 80%, rgba(254, 240, 197, 0.8) 100%, transparent), radial-gradient(2px 2px at 50% 90%, rgba(212, 175, 55, 0.6) 100%, transparent), radial-gradient(1px 1px at 80% 70%, rgba(254, 240, 197, 0.9) 100%, transparent); background-size: 100% 200%; animation: riseUp 15s linear infinite; opacity: 0.3; z-index: 1; pointer-events: none; }
+        @keyframes riseUp { 0% { background-position: 0% 100%; } 100% { background-position: 0% -100%; } }
+
+        .lens-flare { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200vw; height: 2px; background: rgba(212, 175, 55, 0.1); box-shadow: 0 0 100px 50px rgba(212, 175, 55, 0.05); z-index: 2; pointer-events: none; mix-blend-mode: screen; animation: pulseFlare 8s infinite alternate ease-in-out; }
+        @keyframes pulseFlare { 0% { opacity: 0.3; transform: translate(-50%, -50%) rotate(-5deg); } 100% { opacity: 0.8; transform: translate(-50%, -50%) rotate(5deg); } }
+
+        #start-screen { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #000; z-index: 9999; transition: opacity 2s ease; }
+        .director-btn { background: transparent; border: none; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 200; font-size: 1.5rem; letter-spacing: 5px; cursor: pointer; padding: 20px; transition: 0.5s; text-transform: uppercase; }
+        .director-btn:hover { color: var(--gold-light); letter-spacing: 10px; text-shadow: 0 0 20px var(--gold-mid); }
+
+        #cinematic-container { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 10; }
+        /* تم تسريع الـ Blur والانتقالات */
+        .scene { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 5vw; opacity: 0; visibility: hidden; transform: scale(1.05); filter: blur(15px); transition: opacity 2s ease, transform 6s ease-out, filter 2s ease; }
+        .scene.active { opacity: 1; visibility: visible; transform: scale(1); filter: blur(0px); }
+        .scene.exit { opacity: 0; visibility: hidden; transform: scale(0.95); filter: blur(15px); }
+
+        /* المشهد 1 - سريع */
+        .whisper-text { font-family: 'Amiri', serif; font-size: clamp(1.5rem, 4vw, 3rem); color: #fff; line-height: 1.8; text-shadow: 0 0 30px rgba(255,255,255,0.2); opacity: 0; transform: translateY(20px); width: 100%; }
+        .scene.active .whisper-1 { animation: cinematicReveal 1.5s ease forwards 0.5s; }
+        .scene.active .whisper-2 { animation: cinematicReveal 1.5s ease forwards 2.5s; color: var(--gold-light); }
+        .scene.active .whisper-3 { animation: cinematicReveal 1.5s ease forwards 4.5s; color: #888; }
+        @keyframes cinematicReveal { to { opacity: 1; transform: translateY(0); } }
+
+        /* المشهد 2 - سريع */
+        .bismillah { font-family: 'Amiri', serif; font-size: clamp(1.2rem, 3vw, 1.5rem); color: #555; letter-spacing: 5px; margin-bottom: 4vh;}
+        .invite-text { font-family: 'Cairo', sans-serif; font-size: clamp(1.2rem, 3vw, 2.2rem); font-weight: 200; color: #ddd; letter-spacing: 0px; }
+        .scene.active .invite-text { animation: trackingOut 4s ease forwards 1s; }
+        @keyframes trackingOut { to { letter-spacing: 5px; opacity: 1;} }
+        .epic-word { font-family: 'Amiri', serif; font-size: clamp(3rem, 8vw, 5rem); color: var(--gold-light); margin-top: 2vh; text-shadow: 0 0 50px var(--gold-dark);}
+
+        /* المشهد 3 - سريع */
+        .monogram-wrapper { display: flex; justify-content: center; align-items: center; margin-bottom: 4vh; }
+        .monogram-img { width: clamp(180px, 35vw, 300px); height: auto; opacity: 0; transform: translateY(30px); filter: drop-shadow(0 10px 20px rgba(212, 175, 55, 0.3)); }
+        .scene.active .monogram-img { animation: monogramReveal 1.5s ease forwards 0.5s, floatMonogram 4s ease-in-out infinite 2s; }
+        @keyframes monogramReveal { to { opacity: 1; transform: translateY(0); } }
+        @keyframes floatMonogram { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); filter: drop-shadow(0 20px 40px rgba(212, 175, 55, 0.6)); } }
+        
+        .monogram-date { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: clamp(1rem, 2.5vw, 1.5rem); color: var(--gold-mid); letter-spacing: clamp(4px, 1vw, 8px); opacity: 0; transform: translateY(20px); }
+        .scene.active .monogram-date { animation: cinematicReveal 1.5s ease forwards 1.5s; }
+
+        /* المشهد 4 - سريع */
+        .magic-portal { width: clamp(150px, 30vw, 200px); height: clamp(150px, 30vw, 200px); margin: 0 auto 3vh auto; border-radius: 50%; position: relative; box-shadow: 0 0 60px rgba(212, 175, 55, 0.4), inset 0 0 20px #000; }
+        .magic-portal img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; filter: contrast(1.1) brightness(0.9); }
+        .names-container { display: flex; flex-direction: column; align-items: center; width: 100%; }
+        .name-cinematic { font-family: 'Great Vibes', cursive; font-size: clamp(4rem, 12vw, 10rem); color: #fff; line-height: 1.1; position: relative; padding: 0 20px; background: linear-gradient(to right, #8a6a22, #fef0c5, #d4af37, #fef0c5, #8a6a22); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .scene.active .name-cinematic { animation: goldSweep 4s linear forwards 1s; }
+        @keyframes goldSweep { 0% { background-position: 200% center; } 100% { background-position: 0% center; } }
+        .ampersand-epic { font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 4vw, 2.5rem); color: var(--gold-mid); margin: 1vh 0; }
+
+        .film-credits { display: flex; justify-content: center; gap: clamp(20px, 5vw, 80px); margin-top: 3vh; width: 100%; font-family: 'Montserrat', sans-serif; flex-wrap: wrap; }
+        .credit-col { text-align: center; flex: 1; min-width: 140px; }
+        .role { font-size: clamp(0.5rem, 2vw, 0.7rem); color: var(--gold-mid); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1vh; }
+        .eng-doc { font-size: clamp(1rem, 3vw, 1.2rem); color: #fff; font-weight: 300; letter-spacing: 2px; margin-bottom: 1vh; text-transform: uppercase;}
+        .arabic-parents { font-family: 'Cairo', sans-serif; font-size: clamp(0.8rem, 2.5vw, 0.9rem); color: #777; font-weight: 200; }
+
+        /* المشهد 5 و 6 */
+        .epic-date { font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 6vw, 4rem); color: #fff; letter-spacing: clamp(5px, 2vw, 15px); margin-bottom: 1vh; text-transform: uppercase;}
+        .epic-time { font-family: 'Montserrat', sans-serif; font-size: clamp(1rem, 3vw, 1.5rem); color: var(--gold-mid); letter-spacing: clamp(3px, 1vw, 8px); }
+        .timer-line { width: 1px; height: 5vh; background: rgba(255,255,255,0.2); margin: 3vh auto; }
+        .digital-countdown { display: flex; justify-content: center; gap: clamp(10px, 3vw, 40px); direction: ltr; width: 100%; }
+        .digit-box { display: flex; flex-direction: column; align-items: center; }
+        .digit-box span { font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 100; color: #fff; line-height: 1; }
+        .digit-box p { font-family: 'Montserrat', sans-serif; font-size: clamp(0.5rem, 1.5vw, 0.6rem); color: var(--gold-mid); letter-spacing: 2px; text-transform: uppercase; margin-top: 1vh; }
+
+        .the-end-venue { font-family: 'Amiri', serif; font-size: clamp(2.5rem, 7vw, 4rem); color: var(--gold-light); margin-bottom: 2vh; text-shadow: 0 0 30px rgba(212,175,55,0.3);}
+        .the-end-address { font-family: 'Cairo', sans-serif; font-size: clamp(1rem, 3vw, 1.5rem); color: #999; font-weight: 200; line-height: 1.5; padding: 0 10px;}
+
+        /* المشهد 7 - سريع */
+        .poetry-wrapper { display: flex; flex-direction: column; gap: 4vh; width: 100%; max-width: 800px; }
+        .poetry-line { font-family: 'Amiri', serif; font-size: clamp(1.5rem, 4vw, 2.2rem); color: #fff; line-height: 1.6; font-style: italic; opacity: 0; transform: translateY(20px); }
+        .highlight-names { color: var(--gold-light); font-weight: bold; text-shadow: 0 0 20px var(--gold-mid);}
+        .scene.active .poet-1 { animation: cinematicReveal 1.5s ease forwards 0.5s; }
+        .scene.active .poet-2 { animation: cinematicReveal 1.5s ease forwards 3s; }
+        .scene.active .poet-3 { animation: cinematicReveal 1.5s ease forwards 5.5s; }
+
+        /* المشهد 8 */
+        .designer-signature { font-family: 'Montserrat', sans-serif; font-weight: 200; font-size: clamp(0.7rem, 2vw, 1.5rem); color: var(--gold-mid); letter-spacing: clamp(3px, 1vw, 12px); text-transform: uppercase; text-shadow: 0 0 20px rgba(212, 175, 55, 0.4); opacity: 0; line-height: 2; }
+        .scene.active .designer-signature { animation: cinematicReveal 2s ease forwards 0.5s; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="embers"></div>
+    <div class="lens-flare"></div>
+
+    <div id="start-screen">
+        <button class="director-btn" onclick="startCinematicShow()">TAP TO BEGIN</button>
+    </div>
+
+    <div id="cinematic-container">
+        
+        <div class="scene" id="scene-1">
+            <div class="whisper-text whisper-1">" وكأنّ الله خلقكِ لتكوني طمأنينة لقلبي... "</div>
+            <div class="whisper-text whisper-2">لتبدأ أجمل حكاياتنا، وتتشابك أيدينا للأبد</div>
+            <div class="whisper-text whisper-3">في ليلةٍ من ليالي العمر المنتظرة.</div>
+        </div>
+
+        <div class="scene" id="scene-2">
+            <div class="bismillah">بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ</div>
+            <div class="invite-text">بقلوبٍ تفيض بالمحبة والسعادة،<br>نتشرف بدعوتكم لمشاركتنا</div>
+            <div class="epic-word">حفل خطوبتنا</div>
+        </div>
+
+        <div class="scene" id="scene-3">
+            <div class="monogram-wrapper">
+                <img src="monogram.png" alt="M & N Monogram" class="monogram-img">
+            </div>
+            <div class="monogram-date">31 . 05 . 2026</div>
+        </div>
+
+        <div class="scene" id="scene-4">
+            <div class="magic-portal">
+                <img src="couple.png" alt="MOHAMMAD and NADA">
+            </div>
+            <div class="names-container">
+                <div class="name-cinematic">MOHAMMAD</div>
+                <div class="ampersand-epic">&</div>
+                <div class="name-cinematic">NADA</div>
+            </div>
+            <div class="film-credits">
+                <div class="credit-col">
+                    <div class="role">The Groom</div>
+                    <div class="eng-doc">ENG.MOHAMMAD</div>
+                    <div class="arabic-parents">نجل المحاسب / صلاح خاطر</div>
+                </div>
+                <div class="credit-col">
+                    <div class="role">The Bride</div>
+                    <div class="eng-doc">DENTIST.NADA</div>
+                    <div class="arabic-parents">كريمة المستشار / رضا العايدي</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scene" id="scene-5">
+            <div class="epic-date">MAY 31, 2026</div>
+            <div class="epic-time">AT 07:00 PM</div>
+            <div class="timer-line"></div>
+            <div class="digital-countdown">
+                <div class="digit-box"><span id="days">00</span><p>Days</p></div>
+                <div class="digit-box"><span id="hours">00</span><p>Hrs</p></div>
+                <div class="digit-box"><span id="minutes">00</span><p>Min</p></div>
+                <div class="digit-box"><span id="seconds">00</span><p>Sec</p></div>
+            </div>
+        </div>
+
+        <div class="scene" id="scene-6">
+            <p style="font-family: 'Cairo'; color: #666; font-size: clamp(1rem, 3vw, 1.2rem); letter-spacing: 2px; margin-bottom: 2vh;">بمشيئة الله في</p>
+            <div class="the-end-venue">قاعة وسيشن الغندور</div>
+            <div class="the-end-address">بجوار قاعة الماسة - أولاد صقر</div>
+        </div>
+
+        <div class="scene" id="scene-7">
+            <div class="poetry-wrapper">
+                <div class="poetry-line poet-1">وهكذا.. بعد أن طاف كُلٌّ منّا في مدارات الحياة،</div>
+                <div class="poetry-line poet-2">شاءت الأقدار أن تلتقي نجومنا، لنكتب معاً أجمل فصول الرواية..</div>
+                <div class="poetry-line poet-3"><span class="highlight-names">MOHAMMAD و NADA</span><br><br><span style="font-size: 0.8em; color: #aaa;">ليس مجرد ارتباط، بل هو عناقُ أرواحٍ تعاهدت على الأبدية.</span></div>
+            </div>
+        </div>
+
+        
+        <div class="scene" id="scene-8">
+            <div class="designer-signature">Designed By ENG.MOHAMMAD SALAH KHATER</div>
+        </div>
+
+    </div>
+
+    <script>
+        // توقيتات جديدة سريعة جداً (الإجمالي حوالي 55 ثانية)
+        const storyboard = [
+            { id: 'scene-1', duration: 8000 }, 
+            { id: 'scene-2', duration: 6000 }, 
+            { id: 'scene-3', duration: 5000 },  
+            { id: 'scene-4', duration: 10000 }, 
+            { id: 'scene-5', duration: 7000 }, 
+            { id: 'scene-6', duration: 6000 }, 
+            { id: 'scene-7', duration: 10000 }
+            ,
+            { id: 'scene-8', duration: 4000 }
+        ];
+
+        let currentScene = 0;
+
+        function startCinematicShow() {
+            document.getElementById('bgMusic').play().catch(e => console.log(e));
+            // إخفاء الماوس لتسجيل الفيديو
+            document.body.style.cursor = 'none';
+            
+            let startScreen = document.getElementById('start-screen');
+            startScreen.style.opacity = '0';
+            setTimeout(() => { startScreen.style.display = 'none'; }, 2000);
+
+            setTimeout(playNextScene, 1000);
+        }
+
+        function playNextScene() {
+            if (currentScene >= storyboard.length) return; 
+
+            let sceneData = storyboard[currentScene];
+            let slideElement = document.getElementById(sceneData.id);
+
+            if(slideElement) {
+                slideElement.classList.remove('exit');
+                slideElement.classList.add('active');
+
+                setTimeout(() => {
+                    slideElement.classList.remove('active');
+                    slideElement.classList.add('exit');
+                    
+                    currentScene++;
+                    // تقليل وقت التداخل بين المشاهد لسرعة الرتم
+                    setTimeout(playNextScene, 1500); 
+                }, sceneData.duration);
+            }
+        }
+
+        var countDownDate = new Date("May 31, 2026 19:0:00").getTime();
+        
+        var x = setInterval(function() {
+            var now = new Date().getTime();
+            var distance = countDownDate - now;
+            
+            if (distance < 0) {
+                clearInterval(x);
+                return;
+            }
+
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+        }, 1000);
+    </script>
+</body>
+</html>
